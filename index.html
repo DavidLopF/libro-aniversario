@@ -134,11 +134,12 @@ const LIBRO = {
   de: "David",
   apodoEl: "pollo",
   conocimos: "2019",          // año en que se conocieron
-  inicio: "",                 // ← fecha del aniversario "AAAA-MM-DD" (si se llena, sale el contador de días)
+  dia: "12-16",               // día del aniversario "MM-DD" (se muestra mientras no haya fecha exacta)
+  inicio: "",                 // fecha exacta "AAAA-MM-DD": si se llena, sale el contador de días juntos
   dedicatoria: "Hice este librito para ti. Pasa las páginas despacio: hay fotos, juegos y algo escondido al final.",
   fotos: [   // ph = qué foto va en ese lugar (solo se ve mientras no hay foto)
-    { src: "", pie: "Donde empezó todo", ph: "Foto de los primeros tiempos" },
-    { src: "", pie: "México", ph: "Foto en México" },
+    { src: "fotos/01-curso-ingles.jpg", pie: "Nuestro punto de encuentro", ph: "Foto de los primeros tiempos" },
+    { src: "fotos/02-mexico.jpg", pie: "México", ph: "Foto en México" },
     { src: "", pie: "Pinky", ph: "Foto de Pinky" },
     { src: "", pie: "Galleta", ph: "Foto de Galleta" },
     { src: "", pie: "Tus postres", ph: "Foto de los postres" },
@@ -197,6 +198,11 @@ if (m) start = new Date(+m[1], +m[2] - 1, +m[3]);
 const today = new Date(); today.setHours(0,0,0,0);
 const days = start ? Math.max(0, Math.round((today - start) / 864e5)) : null;
 const fmt = n => n.toLocaleString("es-CO");
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const dm = /^(\d{2})-(\d{2})$/.exec(LIBRO.dia || "");
+const dia = !start && dm && +dm[1] >= 1 && +dm[1] <= 12 ? { d: +dm[2], mes: MESES[+dm[1] - 1] } : null;
+const big = days !== null ? fmt(days) : dia ? String(dia.d) : esc(LIBRO.conocimos);
+const lbl = days !== null ? "días juntos" : dia ? `de ${dia.mes}, nuestro día` : "el año en que nos conocimos";
 
 const chick = flip => `<svg viewBox="0 0 60 60" class="chick"${flip ? ' style="transform:scaleX(-1)"' : ""} aria-hidden="true"><ellipse cx="30" cy="54" rx="15" ry="3" fill="rgba(90,20,40,.15)"/><path d="M14 34c0-10 7-18 16-18s16 8 16 18-7 15-16 15-16-5-16-15z" fill="#ffd23f"/><path d="M30 16c0-4 3-7 6-7-1 3-2 5-6 7z" fill="#ffb800"/><path d="M18 37c4 4 10 4 12 0" fill="none" stroke="#f0a800" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="28" r="2.4" fill="#2b1320"/><path d="M44 29l8 2.5-8 3z" fill="#ff7a1a"/><circle cx="38" cy="35" r="2.4" fill="#ff8fab" opacity=".75"/><path d="M26 49l-2 5M34 49l2 5" stroke="#ff7a1a" stroke-width="2" stroke-linecap="round"/></svg>`;
 const mid = w => el => { const f = el.querySelector(".pol"); f.style.width = w + "%"; f.style.alignSelf = "center"; f.style.marginTop = "10px"; f.style.flex = "none"; };
@@ -213,19 +219,20 @@ const P = [
       </svg>
       <h1>${esc(LIBRO.titulo)}</h1>
       <p class="to">Para ${esc(LIBRO.para)}</p>
-    </div>${LIBRO.borrador ? `<p class="draft">Borrador: faltan las fotos, la fecha y los textos</p>` : ""}` },
+    </div>${LIBRO.borrador ? `<p class="draft">Borrador: faltan fotos</p>` : ""}` },
 
   { html: `<div class="in mid">
       <h2 class="pop">Para ${esc(LIBRO.para)}</h2>
       <p class="pop ded">${esc(LIBRO.dedicatoria)}</p>
       <div class="pop chicks">${chick(false)}<svg viewBox="0 0 100 100" class="mini" aria-hidden="true"><path d="${HEART}"/></svg>${chick(true)}</div>
       <p class="pop sub">De tu ${esc(LIBRO.apodoEl)} para mi ${esc(LIBRO.apodoElla)}</p>
-      <p class="pop days" id="days">${days === null ? esc(LIBRO.conocimos) : fmt(days)}</p>
-      <p class="pop lbl">${days === null ? "el año en que nos conocimos" : "días juntos"}</p>
-      ${start ? `<p class="pop sub">desde el ${esc(start.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }))}, y nos conocemos desde ${esc(LIBRO.conocimos)}</p>` : ""}
+      <p class="pop days" id="days">${big}</p>
+      <p class="pop lbl">${lbl}</p>
+      ${start ? `<p class="pop sub">desde el ${esc(start.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }))}, y nos conocemos desde ${esc(LIBRO.conocimos)}</p>`
+        : dia ? `<p class="pop sub">y nos conocemos desde ${esc(LIBRO.conocimos)}</p>` : ""}
     </div>`, show: countUp },
 
-  { html: `<div class="in">${pol(0, "sq pop", "-2deg")}<p class="hand pop rec">${esc(LIBRO.inicioTexto)}</p></div>`, fix: mid(66) },
+  { html: `<div class="in">${pol(0, "pop", "-2deg")}<p class="hand pop rec">${esc(LIBRO.inicioTexto)}</p></div>`, fix: mid(66) },
 
   { html: `<div class="in">${pol(1, "pop", "2deg")}<p class="hand pop rec">${esc(LIBRO.mexico)}</p></div>`, fix: mid(70) },
 
@@ -310,9 +317,9 @@ function burst(host, n = 18) {
 }
 function countUp(el) {
   if (RM || !G) return;
-  const t = el.querySelector("#days"), yr = days === null, end = yr ? +LIBRO.conocimos : days;
+  const t = el.querySelector("#days"), yr = days === null && !dia, end = days !== null ? days : dia ? dia.d : +LIBRO.conocimos;
   if (!end) return;
-  const o = { v: yr ? end - 12 : 0 };
+  const o = { v: yr ? end - 12 : dia ? 1 : 0 };
   G.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => t.textContent = yr ? Math.round(o.v) : fmt(Math.round(o.v)) });
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
