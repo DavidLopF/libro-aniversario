@@ -140,17 +140,18 @@ const LIBRO = {
   fotos: [   // ph = qué foto va en ese lugar (solo se ve mientras no hay foto)
     { src: "fotos/01-curso-ingles.jpg", pie: "Nuestro punto de encuentro", ph: "Foto de los primeros tiempos" },
     { src: "fotos/02-mexico.jpg", pie: "México", ph: "Foto en México" },
-    { src: "", pie: "Pinky", ph: "Foto de Pinky" },
-    { src: "", pie: "Galleta", ph: "Foto de Galleta" },
+    { src: "fotos/05-pinky.jpg", pie: "Pinky", ph: "Foto de Pinky" },
+    { src: "fotos/04-galleta.jpg", pie: "Galleta", ph: "Foto de Galleta" },
     { src: "", pie: "Tus postres", ph: "Foto de los postres" },
     { src: "", pie: "Nosotros", ph: "Tu favorita de los dos" }
   ],
   inicioTexto: "Nos conocimos en el curso de inglés. Quién iba a decir que la mejor lección iba a ser conocerte.",
   mexico: "Viajé a México a verte.",
-  barranquilla: "De Barranquilla no tenemos foto, así que te la dibujé.",
+  barranquilla: "Y en Barranquilla, siempre de tu mano.",
+  barranquillaFoto: "fotos/03-barranquilla.jpg",   // vacío = sale el dibujo de la playa
   postres: "Tú haces los postres y yo soy tu ayudante.",
   memoria: {   // fotos propias del juego, distintas a las del libro (vacío = dibujo de icono)
-    fotos: [ { src: "" }, { src: "" }, { src: "" }, { src: "" }, { src: "" }, { src: "" } ],
+    fotos: [ { src: "fotos/m1-mascaras.jpg" }, { src: "" }, { src: "" }, { src: "" }, { src: "" }, { src: "" } ],
     premio: "¡Las encontraste todas! Igual que me encontraste a mí."
   },
   quiz: [
@@ -244,7 +245,9 @@ const P = [
     </div>`, init: memoria },
 
   { html: `<div class="in">
-      <figure class="pol sq pop" style="--r:-3deg"><i class="tape"></i>
+      ${okSrc(LIBRO.barranquillaFoto)
+        ? `<figure class="pol sq pop" style="--r:-3deg"><i class="tape"></i><img src="${esc(LIBRO.barranquillaFoto)}" alt="Barranquilla"><figcaption>Barranquilla</figcaption></figure>`
+        : `<figure class="pol sq pop" style="--r:-3deg"><i class="tape"></i>
         <svg viewBox="0 0 100 100" class="scene" role="img" aria-label="Dibujo de una playa con palmera y sol">
           <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8b"/><stop offset="1" stop-color="#ff8fab"/></linearGradient>
           <linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb5d6"/><stop offset="1" stop-color="#1d7fa8"/></linearGradient></defs>
@@ -257,7 +260,7 @@ const P = [
           <path d="M18 46c-8-6-18-4-22 2 8-4 15-2 22-2zM18 46c4-9 13-12 20-9-8 0-14 4-20 9zM18 46c-2-9-9-14-16-13 7 3 12 8 16 13zM18 46c9-2 17 3 19 10-6-6-12-8-19-10z" fill="#2f9e5b"/>
           <path d="M50 30l2 4 4 1.5-4 1.5-2 4-2-4-4-1.5 4-1.5z" fill="#fff"/>
         </svg>
-        <figcaption>Barranquilla</figcaption></figure>
+        <figcaption>Barranquilla</figcaption></figure>`}
       <p class="hand pop rec">${esc(LIBRO.barranquilla)}</p></div>`, fix: mid(68) },
 
   { html: `<div class="in"><h2 class="pop">¿Cuánto nos conocemos?</h2><div class="qz nodrag pop" id="qz"></div></div>`, init: quiz },
