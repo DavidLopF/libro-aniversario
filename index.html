@@ -63,6 +63,8 @@ h2{font-size:clamp(26px,8vw,34px);color:var(--wine)}
 .rec{flex:1}
 /* memoria */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:2px}
+.grid.many{display:flex;flex-wrap:wrap;justify-content:center}
+.grid.many .mc{width:calc((100% - 21px)/4);aspect-ratio:1}
 .mc{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:8px;cursor:pointer;overflow:hidden;background:#8f1640 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 100 100'%3E%3Cpath d='M50 80C28 64 16 52 16 38c0-11 8-19 19-19 6 0 11 3 15 9 4-6 9-9 15-9 11 0 19 8 19 19 0 14-12 26-34 42z' fill='%23a8285a'/%3E%3C/svg%3E");box-shadow:0 2px 6px rgba(60,0,20,.25)}
 .mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .mc.up img{display:block}
@@ -145,13 +147,13 @@ const LIBRO = {
     { src: "fotos/06-postres.jpg", pie: "Tus postres", ph: "Foto de los postres" },
     { src: "fotos/07-velitas-medellin.jpg", pie: "Velitas en Medellín", ph: "Tu favorita de los dos" }
   ],
-  inicioTexto: "Nos conocimos en el curso de inglés. Quién iba a decir que la mejor lección iba a ser conocerte.",
+  inicioTexto: "Nos conocimos en el curso de inglés. Jajaja, ¿quién iba a pensar que tú, tan tímida, me hablarías? :)",
   mexico: "Viajé a México a verte.",
   barranquilla: "Y en Barranquilla, siempre de tu mano.",
   barranquillaFoto: "fotos/03-barranquilla.jpg",   // vacío = sale el dibujo de la playa
   postres: "Tú haces los postres y yo soy tu ayudante.",
   memoria: {   // fotos propias del juego, distintas a las del libro (vacío = dibujo de icono)
-    fotos: [ { src: "fotos/m1-mascaras.jpg" }, { src: "fotos/m2-pilates.jpg" }, { src: "fotos/m3-amor-y-amistad.jpg" }, { src: "fotos/m4-viaje.jpg" }, { src: "fotos/m5-espejo.jpg" }, { src: "fotos/m6-gato.jpg" } ],
+    fotos: [ { src: "fotos/m1-mascaras.jpg" }, { src: "fotos/m2-pilates.jpg" }, { src: "fotos/m3-amor-y-amistad.jpg" }, { src: "fotos/m4-viaje.jpg" }, { src: "fotos/m5-espejo.jpg" }, { src: "fotos/m6-gato.jpg" }, { src: "fotos/m7-cama.jpg" } ],
     premio: "¡Las encontraste todas! Igual que me encontraste a mí."
   },
   quiz: [
@@ -331,13 +333,16 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function memoria(el) {
   const grid = el.querySelector("#grid"), mv = el.querySelector("#moves"), win = el.querySelector("#win");
   let open = [], lock = false, moves = 0, found = 0;
+  const N = Math.max(6, Math.min(8, (LIBRO.memoria.fotos || []).length)); // parejas
+  const keys = [...Array(N).keys()];
+  grid.classList.toggle("many", N > 6);
   const flip = (c, up) => {
     if (!G || RM) { c.classList.toggle("up", up); return; }
     G.timeline().to(c, { scaleX: 0, duration: .14, ease: "power1.in" }).call(() => c.classList.toggle("up", up)).to(c, { scaleX: 1, duration: .16, ease: "power1.out" });
   };
   const deal = () => {
     open = []; lock = false; moves = 0; found = 0; mv.textContent = "0"; win.classList.remove("on");
-    grid.innerHTML = shuffle([0,1,2,3,4,5,0,1,2,3,4,5]).map((k, j) => `<button class="mc" data-k="${k}" aria-label="Carta ${j + 1}"><img alt="" src="${esc(memFoto(k))}"></button>`).join("");
+    grid.innerHTML = shuffle([...keys, ...keys]).map((k, j) => `<button class="mc" data-k="${k}" aria-label="Carta ${j + 1}"><img alt="" src="${esc(memFoto(k))}"></button>`).join("");
   };
   grid.onclick = e => {
     const c = e.target.closest(".mc");
@@ -351,7 +356,7 @@ function memoria(el) {
       setTimeout(() => {
         a.classList.add("ok"); b.classList.add("ok"); lock = false;
         if (G && !RM) G.fromTo([a, b], { scale: 1 }, { scale: 1.1, yoyo: true, repeat: 1, duration: .15 });
-        if (found === 6) { win.classList.add("on"); if (G && !RM) G.from(win, { y: 30, autoAlpha: 0, duration: .5, ease: "back.out(1.6)" }); burst(el.querySelector(".in"), 24); }
+        if (found === N) { win.classList.add("on"); if (G && !RM) G.from(win, { y: 30, autoAlpha: 0, duration: .5, ease: "back.out(1.6)" }); burst(el.querySelector(".in"), 24); }
       }, 320);
     } else {
       setTimeout(() => { flip(a, false); flip(b, false); setTimeout(() => lock = false, 320); }, 850);
