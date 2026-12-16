@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nuestro libro de aniversario</title>
+<meta name="claude:search" content="Un libro de aniversario que se hojea en el celular, con páginas que giran como papel al deslizar. Mezcla fotos tipo polaroid, un contador de días juntos, un juego de memoria, un quiz de pareja, una tarjeta para rascar y una carta final. Parece un álbum de tapa color vino sobre un fondo rosado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--desk:#ffd9e2;--desk2:#ffb3c5;--ink:#3a0f22;--btn:#fff;--btnink:#7d1034;--paper:#fffaf8;--pink:#ffc9d6;--acc:#e8325f;--wine:#7d1034;--pi:#2b1320;--soft:#8a5a6b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--desk:#1c0610;--desk2:#4a0d27;--ink:#ffe3ea;--btn:#ffc9d6;--btnink:#5c0b26}}
+:root[data-theme=dark]{color-scheme:dark;--desk:#1c0610;--desk2:#4a0d27;--ink:#ffe3ea;--btn:#ffc9d6;--btnink:#5c0b26}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(110% 70% at 50% 35%,var(--desk2),var(--desk) 72%),var(--desk);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.stage{position:relative;width:min(100%,440px,calc((100vh - 150px)/1.48));width:min(100%,440px,calc((100dvh - 150px)/1.48));aspect-ratio:1/1.48}
+.hard{position:absolute;inset:-5px -8px -5px -3px;background:var(--wine);border-radius:4px 12px 12px 4px;box-shadow:0 22px 44px rgba(60,0,20,.38)}
+.stack{position:absolute;inset:0;border-radius:2px 10px 10px 2px;background:var(--paper);box-shadow:2px 2px 0 #f1e2e6,4px 4px 0 #e7d2d9}
+.book{position:absolute;inset:0;perspective:2200px;touch-action:pan-y}
+.page{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 10px 10px 2px;overflow:hidden;background:linear-gradient(90deg,rgba(110,20,50,.16),rgba(110,20,50,0) 9%),var(--paper);color:var(--pi)}
+.back{transform:rotateY(180deg);background:linear-gradient(270deg,rgba(110,20,50,.16),rgba(110,20,50,0) 9%),#fbf1f2}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,0,15,0),rgba(40,0,15,.55));opacity:0;pointer-events:none}
+.num{position:absolute;bottom:8px;right:16px;font:700 17px Caveat,cursive;color:var(--soft)}
+.in{position:absolute;inset:0;padding:24px 20px 36px 28px;display:flex;flex-direction:column;gap:10px}
+.mid{justify-content:center;align-items:center;text-align:center}
+.in p{margin:0}
+h1,h2{margin:0;font-weight:400;font-family:'DM Serif Display',Georgia,serif;line-height:1.05}
+h2{font-size:clamp(26px,8vw,34px);color:var(--wine)}
+.sub{color:var(--soft);font-size:15px}
+.hand{font:600 clamp(20px,6vw,24px)/1.25 Caveat,cursive;color:var(--pi)}
+/* tapas */
+.cover,.endp{background:radial-gradient(circle at 30% 18%,#a01c4b,#650b2b 72%),#7d1034;color:#ffd6e0}
+.cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px)}
+.frame{position:absolute;inset:14px;border:1.5px solid rgba(255,201,214,.5);border-radius:6px;pointer-events:none}
+.cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 30px;gap:12px}
+.cv h1{font-size:clamp(38px,12vw,52px);color:#ffd6e0}
+.cv .k{font:700 clamp(24px,7vw,30px) Caveat,cursive;color:#ffc9d6}
+.cv .to{font-size:18px;color:#ffd6e0}
+.cv svg{width:58%;max-width:220px;overflow:visible}
+.draft{position:absolute;left:24px;right:24px;bottom:26px;font-size:13px;color:#ffc9d6;opacity:.85}
+.endp{background:#ffe3ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 100 100'%3E%3Cpath d='M50 80C28 64 16 52 16 38c0-11 8-19 19-19 6 0 11 3 15 9 4-6 9-9 15-9 11 0 19 8 19 19 0 14-12 26-34 42z' fill='%23ffc0cf'/%3E%3C/svg%3E")}
+/* polaroids */
+.pol{margin:0;background:#fff;padding:8px 8px 40px;box-shadow:0 8px 18px rgba(70,10,35,.22);transform:rotate(var(--r,0deg));position:relative;border-radius:2px}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f3e6ea}
+.sq img{aspect-ratio:1}
+.pol figcaption{position:absolute;left:6px;right:6px;bottom:5px;text-align:center;font:700 clamp(18px,5.4vw,22px)/1.1 Caveat,cursive;color:var(--pi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tape{position:absolute;top:-11px;left:50%;width:74px;height:22px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,190,207,.8)}
+.pair .pol{position:absolute;width:58%}
+.pair .a{top:26px;left:24px;--r:-4deg}
+.pair .b{bottom:42px;right:18px;--r:3deg}
+.rec{text-align:center;overflow:auto;padding-top:6px}
+/* contador */
+.days{font:400 clamp(60px,21vw,92px)/1 'DM Serif Display',Georgia,serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.lbl{font-weight:800;font-size:18px;color:var(--wine)}
+.ded{max-width:30ch}
+.chicks{display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.chick{width:clamp(54px,16vw,70px);height:auto}
+.mini{width:22px;height:22px;fill:var(--acc);margin-bottom:26px}
+.scene{display:block;width:100%;aspect-ratio:1}
+.rec{flex:1}
+/* memoria */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:2px}
+.mc{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:8px;cursor:pointer;overflow:hidden;background:#8f1640 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 100 100'%3E%3Cpath d='M50 80C28 64 16 52 16 38c0-11 8-19 19-19 6 0 11 3 15 9 4-6 9-9 15-9 11 0 19 8 19 19 0 14-12 26-34 42z' fill='%23a8285a'/%3E%3C/svg%3E");box-shadow:0 2px 6px rgba(60,0,20,.25)}
+.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.mc.up img{display:block}
+.mc.ok{box-shadow:0 0 0 3px var(--acc)}
+.win{position:absolute;left:22px;right:18px;bottom:40px;background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(60,0,20,.25);display:none;flex-direction:column;gap:10px;align-items:center}
+.win.on{display:flex}
+/* quiz */
+.qz{display:flex;flex-direction:column;gap:8px;flex:1}
+.qn{color:var(--soft);font-weight:700;font-size:14px}
+.qq{font:400 clamp(21px,6.4vw,26px)/1.15 'DM Serif Display',Georgia,serif;color:var(--pi);margin-bottom:4px!important}
+.op{display:block;width:100%;min-height:50px;border:2px solid var(--pink);background:#fff;border-radius:14px;font:700 17px Nunito,sans-serif;color:var(--pi);text-align:left;padding:10px 14px;cursor:pointer}
+.op.yes{background:var(--acc);border-color:var(--acc);color:#fff}
+.op.no{opacity:.5;text-decoration:line-through}
+.fb{font:700 22px Caveat,cursive;color:var(--wine);min-height:1.3em}
+.score{font:400 72px/1 'DM Serif Display',Georgia,serif;color:var(--acc)}
+/* rasca */
+.sc{position:relative;flex:1;max-height:62%;border-radius:18px;overflow:hidden;background:#fff0f4;border:2px dashed var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:6px}
+.sc .pk{font:700 26px Caveat,cursive;color:var(--soft)}
+.sc .pz{font:400 clamp(26px,8vw,34px)/1.1 'DM Serif Display',Georgia,serif;color:var(--wine)}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+/* carta */
+.lined{background:repeating-linear-gradient(transparent 0 33px,rgba(232,50,95,.15) 33px 34px);background-position:0 12px}
+.carta{flex:1;overflow:auto;line-height:34px;font-size:clamp(21px,6vw,24px)}
+.firma{text-align:right;color:var(--wine)}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer;align-self:center}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx span{position:absolute;left:0;top:0;width:22px;height:22px}
+.fx svg{width:100%;height:100%}
+/* controles */
+.ctl{display:flex;align-items:center;gap:20px}
+.ctl button{width:50px;height:50px;border-radius:50%;border:0;background:var(--btn);color:var(--btnink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(60,0,20,.22);cursor:pointer}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl svg{width:22px;height:22px}
+#count{font:800 16px Nunito,sans-serif;min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums}
+#hint{margin:-6px 0 0;font-size:14px;opacity:.8;text-align:center}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(min-width:700px){body{gap:20px}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="hard"></div>
+  <div class="stack"></div>
+  <div class="book" id="book" aria-live="polite"></div>
+</div>
+<nav class="ctl" aria-label="Pasar páginas">
+  <button id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span id="count">1 / 11</span>
+  <button id="next" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<p id="hint">Desliza la página hacia la izquierda para abrir el libro</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+/* =====================================================================
+   CONTENIDO DEL LIBRO  ·  edita solo este objeto
+   - para / de: nombres
+   - inicio: fecha en que empezaron, "AAAA-MM-DD"
+   - fotos: 6 fotos. src = "fotos/archivo.jpg" (carpeta fotos/) o data:image/...;base64  (vacío = marcador)
+   - quiz: p = pregunta, o = opciones, c = índice de la correcta (0, 1 o 2)
+   - borrador: true muestra el aviso "Borrador" en la portada
+   ===================================================================== */
+const LIBRO = {
+  borrador: true,
+  titulo: "Nuestro libro",
+  para: "Susana",
+  apodoElla: "polla",
+  de: "David",
+  apodoEl: "pollo",
+  conocimos: "2019",          // año en que se conocieron
+  inicio: "",                 // ← fecha del aniversario "AAAA-MM-DD" (si se llena, sale el contador de días)
+  dedicatoria: "Hice este librito para ti. Pasa las páginas despacio: hay fotos, juegos y algo escondido al final.",
+  fotos: [   // ph = qué foto va en ese lugar (solo se ve mientras no hay foto)
+    { src: "", pie: "Donde empezó todo", ph: "Foto de los primeros tiempos" },
+    { src: "", pie: "México", ph: "Foto en México" },
+    { src: "", pie: "Pinky", ph: "Foto de Pinky" },
+    { src: "", pie: "Galleta", ph: "Foto de Galleta" },
+    { src: "", pie: "Tus postres", ph: "Foto de los postres" },
+    { src: "", pie: "Nosotros", ph: "Tu favorita de los dos" }
+  ],
+  inicioTexto: "Nos conocimos en el curso de inglés. Quién iba a decir que la mejor lección iba a ser conocerte.",
+  mexico: "Viajé a México a verte.",
+  barranquilla: "De Barranquilla no tenemos foto, así que te la dibujé.",
+  postres: "Tú haces los postres y yo soy tu ayudante.",
+  memoria: { premio: "¡Las encontraste todas! Igual que me encontraste a mí." },
+  quiz: [
+    { p: "¿Dónde nos conocimos?", o: ["En el curso de inglés", "En la universidad", "En una fiesta"], c: 0 },
+    { p: "¿Cómo nos decimos?", o: ["Pollo y polla", "Osito y osita", "Gordo y gorda"], c: 0 },
+    { p: "¿Cómo se llama mi gata?", o: ["Galleta", "Pinky", "Canela"], c: 0 },
+    { p: "¿Y cómo se llama tu gato?", o: ["Pinky", "Galleta", "Michi"], c: 0 },
+    { p: "¿A qué país viajé para verte?", o: ["México", "Perú", "Chile"], c: 0 },
+    { p: "¿En qué te ayudo yo?", o: ["Con tus postres", "Con tus tareas", "Con tus plantas"], c: 0 }
+  ],
+  quizFinal: "Sea cual sea el puntaje, contigo siempre gano.",
+  rasca: { antes: "Vale por", premio: "una tarde haciendo postres juntos" },
+  carta: "Mi polla: desde aquel curso de inglés en 2019 no he dejado de aprender contigo. Viajé a México a verte, me volví tu ayudante de postres y cada día me alegra que seas tú. Gracias por todo este tiempo juntos. Feliz aniversario.",
+  cierre: "Continuará…"
+};
+/* ===================================================================== */
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const G = window.gsap;
+const HEART = "M50 90C22 68 6 52 6 34 6 19 17 9 31 9c8 0 15 4 19 11 4-7 11-11 19-11 14 0 25 10 25 25 0 18-16 34-44 56z";
+const ICONS = [HEART,
+  "M50 6l12 30 32 2-25 20 8 32-27-18-27 18 8-32L6 38l32-2z",
+  "M64 8A44 44 0 1 0 92 70 36 36 0 1 1 64 8z",
+  "M50 8c12 0 18 14 10 26 14-6 32 0 32 16s-18 22-32 16c8 12 2 26-10 26S32 78 40 66C26 72 8 66 8 50s18-22 32-16C32 22 38 8 50 8z",
+  "M50 28a22 22 0 1 1 0 44 22 22 0 1 1 0-44zM46 2h8v16h-8zM46 82h8v16h-8zM2 46h16v8H2zM82 46h16v8H82z",
+  "M36 14l50-10v62a14 12 0 1 1-8-11V22L44 29v45a14 12 0 1 1-8-11z"];
+const HUES = [["#ff8fab","#c9184a"],["#ffd166","#f3722c"],["#9bf6ff","#4361ee"],["#caffbf","#2a9d8f"],["#ffc6ff","#7b2cbf"],["#ffadad","#9d0208"]];
+const ph = i => {
+  const [a,b] = HUES[i % 6];
+  const s = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='100' height='100' fill='url(#g)'/><path d='${ICONS[i % 6]}' fill='#fff' fill-opacity='.92' transform='translate(30 24) scale(.4)'/><text x='50' y='86' text-anchor='middle' font-family='sans-serif' font-size='6.5' fill='#fff'>${esc((LIBRO.fotos[i] || {}).ph || "Foto " + (i + 1))}</text></svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(s);
+};
+const foto = i => { const f = LIBRO.fotos[i] || {}; return { src: /^(data:image\/|fotos\/[\w.-]+$)/.test(f.src || "") ? f.src : ph(i), pie: f.pie || "" }; };
+const heartSvg = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${HEART}"/></svg>`;
+const pol = (i, cls, r) => { const f = foto(i); return `<figure class="pol ${cls}" style="--r:${r}"><i class="tape"></i><img src="${esc(f.src)}" alt="${esc(f.pie || "Foto " + (i + 1))}"><figcaption>${esc(f.pie)}</figcaption></figure>`; };
+
+/* fecha y días */
+let start = null;
+const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(LIBRO.inicio || "");
+if (m) start = new Date(+m[1], +m[2] - 1, +m[3]);
+const today = new Date(); today.setHours(0,0,0,0);
+const days = start ? Math.max(0, Math.round((today - start) / 864e5)) : null;
+const fmt = n => n.toLocaleString("es-CO");
+
+const chick = flip => `<svg viewBox="0 0 60 60" class="chick"${flip ? ' style="transform:scaleX(-1)"' : ""} aria-hidden="true"><ellipse cx="30" cy="54" rx="15" ry="3" fill="rgba(90,20,40,.15)"/><path d="M14 34c0-10 7-18 16-18s16 8 16 18-7 15-16 15-16-5-16-15z" fill="#ffd23f"/><path d="M30 16c0-4 3-7 6-7-1 3-2 5-6 7z" fill="#ffb800"/><path d="M18 37c4 4 10 4 12 0" fill="none" stroke="#f0a800" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="28" r="2.4" fill="#2b1320"/><path d="M44 29l8 2.5-8 3z" fill="#ff7a1a"/><circle cx="38" cy="35" r="2.4" fill="#ff8fab" opacity=".75"/><path d="M26 49l-2 5M34 49l2 5" stroke="#ff7a1a" stroke-width="2" stroke-linecap="round"/></svg>`;
+const mid = w => el => { const f = el.querySelector(".pol"); f.style.width = w + "%"; f.style.alignSelf = "center"; f.style.marginTop = "10px"; f.style.flex = "none"; };
+
+/* páginas */
+const P = [
+  { cover: true, html: `<div class="frame"></div><div class="cv">
+      <p class="k">Feliz aniversario</p>
+      <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 100C30 78 14 62 14 44 14 30 25 20 38 20c9 0 17 5 22 13 5-8 13-13 22-13 13 0 24 10 24 24 0 18-16 34-46 56z" fill="none" stroke="#ffc9d6" stroke-width="3"/>
+        <g class="beat" style="transform-origin:60px 62px"><path d="${HEART}" fill="#e8325f" transform="translate(38 36) scale(.44)"/></g>
+        <path d="M60 100c0 9 9 12 15 8s3-13-5-11-9 10-1 16" fill="none" stroke="#ffc9d6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M14 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM104 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM100 92l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#ffc9d6"/>
+      </svg>
+      <h1>${esc(LIBRO.titulo)}</h1>
+      <p class="to">Para ${esc(LIBRO.para)}</p>
+    </div>${LIBRO.borrador ? `<p class="draft">Borrador: faltan las fotos, la fecha y los textos</p>` : ""}` },
+
+  { html: `<div class="in mid">
+      <h2 class="pop">Para ${esc(LIBRO.para)}</h2>
+      <p class="pop ded">${esc(LIBRO.dedicatoria)}</p>
+      <div class="pop chicks">${chick(false)}<svg viewBox="0 0 100 100" class="mini" aria-hidden="true"><path d="${HEART}"/></svg>${chick(true)}</div>
+      <p class="pop sub">De tu ${esc(LIBRO.apodoEl)} para mi ${esc(LIBRO.apodoElla)}</p>
+      <p class="pop days" id="days">${days === null ? esc(LIBRO.conocimos) : fmt(days)}</p>
+      <p class="pop lbl">${days === null ? "el año en que nos conocimos" : "días juntos"}</p>
+      ${start ? `<p class="pop sub">desde el ${esc(start.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }))}, y nos conocemos desde ${esc(LIBRO.conocimos)}</p>` : ""}
+    </div>`, show: countUp },
+
+  { html: `<div class="in">${pol(0, "sq pop", "-2deg")}<p class="hand pop rec">${esc(LIBRO.inicioTexto)}</p></div>`, fix: mid(66) },
+
+  { html: `<div class="in">${pol(1, "pop", "2deg")}<p class="hand pop rec">${esc(LIBRO.mexico)}</p></div>`, fix: mid(70) },
+
+  { html: `<div class="in">
+      <h2 class="pop">Encuentra las parejas</h2>
+      <p class="pop sub">Toca dos cartas. Movimientos: <b id="moves">0</b></p>
+      <div class="grid nodrag pop" id="grid"></div>
+      <div class="win" id="win"><p class="hand">${esc(LIBRO.memoria.premio)}</p><button class="btn" id="again">Jugar otra vez</button></div>
+    </div>`, init: memoria },
+
+  { html: `<div class="in">
+      <figure class="pol sq pop" style="--r:-3deg"><i class="tape"></i>
+        <svg viewBox="0 0 100 100" class="scene" role="img" aria-label="Dibujo de una playa con palmera y sol">
+          <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8b"/><stop offset="1" stop-color="#ff8fab"/></linearGradient>
+          <linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb5d6"/><stop offset="1" stop-color="#1d7fa8"/></linearGradient></defs>
+          <rect width="100" height="100" fill="url(#sk)"/>
+          <circle cx="68" cy="40" r="15" fill="#fff3b0"/>
+          <rect y="60" width="100" height="40" fill="url(#se)"/>
+          <path d="M0 66q8-3 16 0t16 0 16 0 16 0 16 0 16 0 4 0M0 74q8-3 16 0t16 0 16 0 16 0 16 0 16 0 4 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+          <path d="M0 84q30-10 60-2t40-4V100H0z" fill="#f6d7a7"/>
+          <path d="M24 92c2-18 0-34-6-46" fill="none" stroke="#8a5a3c" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18 46c-8-6-18-4-22 2 8-4 15-2 22-2zM18 46c4-9 13-12 20-9-8 0-14 4-20 9zM18 46c-2-9-9-14-16-13 7 3 12 8 16 13zM18 46c9-2 17 3 19 10-6-6-12-8-19-10z" fill="#2f9e5b"/>
+          <path d="M50 30l2 4 4 1.5-4 1.5-2 4-2-4-4-1.5 4-1.5z" fill="#fff"/>
+        </svg>
+        <figcaption>Barranquilla</figcaption></figure>
+      <p class="hand pop rec">${esc(LIBRO.barranquilla)}</p></div>`, fix: mid(68) },
+
+  { html: `<div class="in"><h2 class="pop">¿Cuánto nos conocemos?</h2><div class="qz nodrag pop" id="qz"></div></div>`, init: quiz },
+
+  { html: `<div class="in pair">${pol(2, "sq a pop", "-4deg")}${pol(3, "sq b pop", "3deg")}</div>` },
+
+  { html: `<div class="in">${pol(4, "sq pop", "-2deg")}<p class="hand pop rec">${esc(LIBRO.postres)}</p></div>`, fix: mid(66) },
+
+  { html: `<div class="in">
+      <h2 class="pop">Rasca con el dedo</h2>
+      <p class="pop sub">Hay un regalo escondido debajo.</p>
+      <div class="sc nodrag pop" id="sc"><p class="pk">${esc(LIBRO.rasca.antes)}</p><p class="pz">${esc(LIBRO.rasca.premio)}</p><canvas id="cv" aria-label="Tarjeta para rascar"></canvas></div>
+      <button class="btn pop" id="tapar" hidden>Tapar otra vez</button>
+    </div>`, init: rasca },
+
+  { html: `<div class="in mid">${pol(5, "pop", "-2deg")}</div>`, fix: el => el.querySelector(".pol").style.width = "84%" },
+
+  { html: `<div class="in lined">
+      <h2 class="pop">Para ti</h2>
+      <p class="hand pop carta">${esc(LIBRO.carta)}</p>
+      <p class="hand pop firma">Con amor, tu ${esc(LIBRO.apodoEl)}</p>
+      <button class="btn pop" id="mas">Más corazones</button>
+    </div>`, init: el => el.querySelector("#mas").onclick = () => burst(el.querySelector(".in"), 26), show: el => setTimeout(() => burst(el.querySelector(".in"), 22), 350) },
+
+  { cover: true, last: true, html: `<div class="frame"></div><div class="cv">
+      <svg viewBox="0 0 100 100" style="width:64px" aria-hidden="true"><path d="${HEART}" fill="#e8325f"/></svg>
+      <h1>${esc(LIBRO.cierre)}</h1>
+      <p class="to">Feliz aniversario, ${esc(LIBRO.para)}</p>
+      <p class="k">${esc(LIBRO.de)}</p>
+    </div>` }
+];
+const N = P.length;
+
+const book = document.getElementById("book");
+book.innerHTML = P.map((p, i) => `<section class="page" aria-label="Página ${i + 1} de ${N}">
+  <div class="face front${p.cover ? " cover" : ""}">${p.html}${p.cover ? "" : `<span class="num">${i}</span>`}<i class="shade"></i></div>
+  <div class="face back${i === 0 ? " endp" : ""}"></div>
+</section>`).join("");
+const pages = [...book.children];
+pages.forEach((el, i) => { el.style.zIndex = N - i; P[i].fix?.(el); P[i].init?.(el); });
+
+/* utilidades */
+function burst(host, n = 18) {
+  if (RM || !G) return;
+  let fx = host.querySelector(":scope > .fx");
+  if (!fx) { fx = document.createElement("div"); fx.className = "fx"; host.appendChild(fx); }
+  const w = host.offsetWidth, h = host.offsetHeight, cols = ["#e8325f", "#ffc9d6", "#7d1034", "#ff8fab"];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.innerHTML = `<svg viewBox="0 0 100 100"><path d="${HEART}" fill="${cols[i % 4]}"/></svg>`;
+    fx.appendChild(s);
+    G.fromTo(s, { x: w / 2 - 11, y: h * .62, scale: 0, rotation: G.utils.random(-30, 30) },
+      { x: w / 2 - 11 + G.utils.random(-w * .48, w * .48), y: G.utils.random(h * .05, h * .5), scale: G.utils.random(.6, 1.5),
+        rotation: G.utils.random(-60, 60), duration: G.utils.random(1, 1.6), ease: "power3.out",
+        onComplete: () => G.to(s, { autoAlpha: 0, y: "+=40", duration: .6, onComplete: () => s.remove() }) });
+  }
+}
+function countUp(el) {
+  if (RM || !G) return;
+  const t = el.querySelector("#days"), yr = days === null, end = yr ? +LIBRO.conocimos : days;
+  if (!end) return;
+  const o = { v: yr ? end - 12 : 0 };
+  G.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => t.textContent = yr ? Math.round(o.v) : fmt(Math.round(o.v)) });
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* juego de memoria */
+function memoria(el) {
+  const grid = el.querySelector("#grid"), mv = el.querySelector("#moves"), win = el.querySelector("#win");
+  let open = [], lock = false, moves = 0, found = 0;
+  const flip = (c, up) => {
+    if (!G || RM) { c.classList.toggle("up", up); return; }
+    G.timeline().to(c, { scaleX: 0, duration: .14, ease: "power1.in" }).call(() => c.classList.toggle("up", up)).to(c, { scaleX: 1, duration: .16, ease: "power1.out" });
+  };
+  const deal = () => {
+    open = []; lock = false; moves = 0; found = 0; mv.textContent = "0"; win.classList.remove("on");
+    grid.innerHTML = shuffle([0,1,2,3,4,5,0,1,2,3,4,5]).map((k, j) => `<button class="mc" data-k="${k}" aria-label="Carta ${j + 1}"><img alt="" src="${esc(foto(k).src)}"></button>`).join("");
+  };
+  grid.onclick = e => {
+    const c = e.target.closest(".mc");
+    if (!c || lock || c.classList.contains("up")) return;
+    flip(c, true); open.push(c);
+    if (open.length < 2) return;
+    moves++; mv.textContent = moves; lock = true;
+    const [a, b] = open; open = [];
+    if (a.dataset.k === b.dataset.k) {
+      found++;
+      setTimeout(() => {
+        a.classList.add("ok"); b.classList.add("ok"); lock = false;
+        if (G && !RM) G.fromTo([a, b], { scale: 1 }, { scale: 1.1, yoyo: true, repeat: 1, duration: .15 });
+        if (found === 6) { win.classList.add("on"); if (G && !RM) G.from(win, { y: 30, autoAlpha: 0, duration: .5, ease: "back.out(1.6)" }); burst(el.querySelector(".in"), 24); }
+      }, 320);
+    } else {
+      setTimeout(() => { flip(a, false); flip(b, false); setTimeout(() => lock = false, 320); }, 850);
+    }
+  };
+  el.querySelector("#again").onclick = deal;
+  deal();
+}
+
+/* quiz */
+function quiz(el) {
+  const box = el.querySelector("#qz"), Q = LIBRO.quiz;
+  let q = 0, ok = 0, busyQ = false;
+  const render = () => {
+    if (q >= Q.length) {
+      box.innerHTML = `<p class="qn">Tu puntaje</p><p class="score">${ok}/${Q.length}</p><p class="hand">${esc(LIBRO.quizFinal)}</p><button class="btn" data-r>Jugar otra vez</button>`;
+      if (ok === Q.length) burst(el.querySelector(".in"), 22);
+    } else {
+      const it = Q[q], order = shuffle(it.o.map((_, j) => j));
+      box.innerHTML = `<p class="qn">Pregunta ${q + 1} de ${Q.length}</p><p class="qq">${esc(it.p)}</p>${order.map(j => `<button class="op" data-j="${j}">${esc(it.o[j])}</button>`).join("")}<p class="fb" aria-live="polite"></p>`;
+    }
+    if (G && !RM) G.from(box.children, { y: 12, autoAlpha: 0, stagger: .06, duration: .35 });
+  };
+  box.onclick = e => {
+    if (e.target.closest("[data-r]")) { q = 0; ok = 0; render(); return; }
+    const b = e.target.closest(".op");
+    if (!b || busyQ) return;
+    busyQ = true;
+    const it = Q[q], right = +b.dataset.j === it.c, fb = box.querySelector(".fb");
+    if (right) { ok++; b.classList.add("yes"); fb.textContent = "¡Sí! Me conoces."; }
+    else {
+      b.classList.add("no"); box.querySelector(`.op[data-j="${it.c}"]`)?.classList.add("yes");
+      fb.textContent = "Casi… era: " + (it.o[it.c] ?? "");
+      if (G && !RM) G.fromTo(b, { x: -6 }, { x: 0, duration: .4, ease: "elastic.out(1,.3)" });
+    }
+    setTimeout(() => { q++; busyQ = false; render(); }, 1400);
+  };
+  render();
+}
+
+/* rasca y gana */
+function rasca(el) {
+  const wrap = el.querySelector("#sc"), cv = el.querySelector("#cv"), ctx = cv.getContext("2d", { willReadFrequently: true }), again = el.querySelector("#tapar");
+  let done = false, drawing = false, n = 0;
+  const paint = () => {
+    const w = wrap.offsetWidth, h = wrap.offsetHeight, d = Math.min(devicePixelRatio || 1, 2);
+    if (!w || !h) return;
+    cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#f2b6c6"); g.addColorStop(1, "#c46b8a");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    const p = new Path2D(HEART);
+    ctx.fillStyle = "rgba(255,255,255,.22)";
+    for (let y = 8; y < h; y += 34) for (let x = (y / 34 % 2) * 17 + 4; x < w; x += 34) { ctx.save(); ctx.translate(x, y); ctx.scale(.16, .16); ctx.fill(p); ctx.restore(); }
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "700 32px Caveat, cursive"; ctx.fillText("Rasca aquí", w / 2, h / 2);
+  };
+  const reset = () => { done = false; n = 0; again.hidden = true; cv.style.opacity = 1; cv.style.visibility = "visible"; paint(); };
+  const check = () => {
+    const { data } = ctx.getImageData(0, 0, cv.width, cv.height); let clear = 0, tot = 0;
+    for (let i = 3; i < data.length; i += 64) { tot++; if (data[i] < 40) clear++; }
+    if (clear / tot > .5) {
+      done = true;
+      if (G && !RM) G.to(cv, { autoAlpha: 0, duration: .6 }); else cv.style.visibility = "hidden";
+      burst(el.querySelector(".in"), 24); again.hidden = false;
+    }
+  };
+  const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const dot = e => {
+    const [x, y] = at(e); ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath(); ctx.arc(x, y, 24, 0, 7); ctx.fill();
+    if (++n % 8 === 0) check();
+  };
+  cv.addEventListener("pointerdown", e => { if (done) return; drawing = true; cv.setPointerCapture(e.pointerId); dot(e); });
+  cv.addEventListener("pointermove", e => { if (drawing && !done) dot(e); });
+  const stop = () => { if (drawing && !done) check(); drawing = false; };
+  cv.addEventListener("pointerup", stop); cv.addEventListener("pointercancel", stop);
+  again.onclick = reset;
+  const ro = new ResizeObserver(() => { if (!done) paint(); }); ro.observe(wrap);
+  (document.fonts?.ready || Promise.resolve()).then(() => { if (!done) paint(); });
+}
+
+/* ===== pasar páginas ===== */
+let cur = 0, busy = false;
+const prev = document.getElementById("prev"), next = document.getElementById("next"), count = document.getElementById("count"), hint = document.getElementById("hint");
+const rot = el => G ? G.getProperty(el, "rotationY") : 0;
+const setRot = (el, a) => { if (G) G.set(el, { rotationY: a }); else el.style.transform = `rotateY(${a}deg)`; shade(el, a); };
+const shade = (el, a = rot(el)) => { el.querySelector(".front > .shade").style.opacity = Math.min(1, -a / 120) * .9; };
+
+function after(first) {
+  pages.forEach((p, i) => { p.inert = i !== cur; p.style.visibility = i < cur ? "hidden" : "visible"; });
+  count.textContent = `${cur + 1} / ${N}`;
+  prev.disabled = cur === 0; next.disabled = cur === N - 1;
+  hint.textContent = cur === 0 ? "Desliza la página hacia la izquierda para abrir el libro" : cur === N - 1 ? "Fin del libro. Vuelve atrás cuando quieras" : "Desliza o usa las flechas";
+  const el = pages[cur];
+  if (!first && G && !RM) G.from(el.querySelectorAll(".pop"), { y: 16, autoAlpha: 0, stagger: .07, duration: .5, ease: "power2.out", clearProps: "opacity,visibility,transform" });
+  P[cur].show?.(el);
+}
+
+function turn(el, to, done) {
+  busy = true; el.style.visibility = "visible";
+  const fin = () => { busy = false; done(); };
+  if (!G || RM) { setRot(el, to); fin(); return; }
+  G.to(el, { rotationY: to, duration: .9 * Math.abs(to - rot(el)) / 180 + .15, ease: "power2.inOut", onUpdate: () => shade(el), onComplete: fin });
+}
+function go(dir) {
+  if (busy) return;
+  const t = cur + dir;
+  if (t < 0 || t >= N) return;
+  if (dir > 0) turn(pages[cur], -180, () => { cur = t; after(); });
+  else turn(pages[t], 0, () => { cur = t; after(); });
+}
+prev.onclick = () => go(-1);
+next.onclick = () => go(1);
+addEventListener("keydown", e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+
+/* arrastrar con el dedo */
+let drag = null;
+book.addEventListener("pointerdown", e => {
+  if (busy || e.button > 0 || e.target.closest("button, .nodrag, canvas")) return;
+  drag = { x: e.clientX, y: e.clientY, t: performance.now(), w: book.offsetWidth, dir: 0, el: null, a: 0 };
+});
+addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.dir) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 14) drag = null; return; }
+    drag.dir = dx < 0 ? 1 : -1;
+    if ((drag.dir > 0 && cur >= N - 1) || (drag.dir < 0 && cur === 0)) { drag = null; return; }
+    drag.el = drag.dir > 0 ? pages[cur] : pages[cur - 1];
+    drag.el.style.visibility = "visible";
+    if (G) G.killTweensOf(drag.el);
+  }
+  const k = dx / drag.w * 180;
+  drag.a = drag.dir > 0 ? Math.max(-180, Math.min(0, k)) : Math.max(-180, Math.min(0, -180 + k));
+  setRot(drag.el, drag.a);
+});
+const endDrag = e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.dir) return;
+  const v = (e.clientX - d.x) / Math.max(1, performance.now() - d.t);
+  if (d.dir > 0) {
+    if (d.a < -55 || v < -.45) turn(d.el, -180, () => { cur++; after(); });
+    else turn(d.el, 0, () => {});
+  } else {
+    if (d.a > -125 || v > .45) turn(d.el, 0, () => { cur--; after(); });
+    else turn(d.el, -180, () => { d.el.style.visibility = "hidden"; });
+  }
+};
+addEventListener("pointerup", endDrag);
+addEventListener("pointercancel", endDrag);
+
+/* latido de la portada */
+if (G && !RM) G.to(".beat", { scale: 1.12, duration: .6, yoyo: true, repeat: -1, ease: "sine.inOut" });
+
+/* arranque, recordando la página si la vista se recarga */
+const boot = d => {
+  cur = Math.max(0, Math.min(N - 1, +(d && d.page) || 0));
+  pages.forEach((p, i) => setRot(p, i < cur ? -180 : 0));
+  after(true);
+  if (!RM && G && cur === 0) G.from(".stage", { y: 30, rotation: -2, autoAlpha: 0, duration: .9, ease: "power3.out" });
+};
+window.claude?.hot?.snapshot?.(() => ({ page: cur }));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
