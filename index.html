@@ -19,7 +19,7 @@ body{margin:0;background:radial-gradient(110% 70% at 50% 35%,var(--desk2),var(--
 .hard{position:absolute;inset:-5px -8px -5px -3px;background:var(--wine);border-radius:4px 12px 12px 4px;box-shadow:0 22px 44px rgba(60,0,20,.38)}
 .stack{position:absolute;inset:0;border-radius:2px 10px 10px 2px;background:var(--paper);box-shadow:2px 2px 0 #f1e2e6,4px 4px 0 #e7d2d9}
 .book{position:absolute;inset:0;perspective:2200px;touch-action:pan-y}
-.page{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center}
+.page{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform-origin:left center;will-change:transform}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 10px 10px 2px;overflow:hidden;background:linear-gradient(90deg,rgba(110,20,50,.16),rgba(110,20,50,0) 9%),var(--paper);color:var(--pi)}
 .back{transform:rotateY(180deg);background:linear-gradient(270deg,rgba(110,20,50,.16),rgba(110,20,50,0) 9%),#fbf1f2}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,0,15,0),rgba(40,0,15,.55));opacity:0;pointer-events:none}
@@ -167,6 +167,7 @@ const LIBRO = {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const G = window.gsap;
+if (G) G.defaults({ overwrite: "auto" });
 const HEART = "M50 90C22 68 6 52 6 34 6 19 17 9 31 9c8 0 15 4 19 11 4-7 11-11 19-11 14 0 25 10 25 25 0 18-16 34-44 56z";
 const ICONS = [HEART,
   "M50 6l12 30 32 2-25 20 8 32-27-18-27 18 8-32L6 38l32-2z",
@@ -282,9 +283,9 @@ const book = document.getElementById("book");
 book.innerHTML = P.map((p, i) => `<section class="page" aria-label="Página ${i + 1} de ${N}">
   <div class="face front${p.cover ? " cover" : ""}">${p.html}${p.cover ? "" : `<span class="num">${i}</span>`}<i class="shade"></i></div>
   <div class="face back${i === 0 ? " endp" : ""}"></div>
-</section>`).join("");
-const pages = [...book.children];
-pages.forEach((el, i) => { el.style.zIndex = N - i; P[i].fix?.(el); P[i].init?.(el); });
+</section>`).reverse().join("");
+const pages = [...book.children].reverse();   // la página de arriba va última en el DOM: Safari respeta ese orden en 3D
+pages.forEach((el, i) => { el.style.zIndex = N - i; });
 
 /* utilidades */
 function burst(host, n = 18) {
@@ -309,7 +310,7 @@ function countUp(el) {
   const o = { v: yr ? end - 12 : 0 };
   G.to(o, { v: end, duration: 1.6, ease: "power2.out", onUpdate: () => t.textContent = yr ? Math.round(o.v) : fmt(Math.round(o.v)) });
 }
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 /* juego de memoria */
 function memoria(el) {
@@ -422,7 +423,12 @@ function rasca(el) {
 let cur = 0, busy = false;
 const prev = document.getElementById("prev"), next = document.getElementById("next"), count = document.getElementById("count"), hint = document.getElementById("hint");
 const rot = el => G ? G.getProperty(el, "rotationY") : 0;
-const setRot = (el, a) => { if (G) G.set(el, { rotationY: a }); else el.style.transform = `rotateY(${a}deg)`; shade(el, a); };
+const setters = new WeakMap();
+const setRot = (el, a) => {
+  if (G) { if (!setters.has(el)) setters.set(el, G.quickSetter(el, "rotationY", "deg")); setters.get(el)(a); }
+  else el.style.transform = `rotateY(${a}deg)`;
+  shade(el, a);
+};
 const shade = (el, a = rot(el)) => { el.querySelector(".front > .shade").style.opacity = Math.min(1, -a / 120) * .9; };
 
 function after(first) {
@@ -488,6 +494,11 @@ const endDrag = e => {
 };
 addEventListener("pointerup", endDrag);
 addEventListener("pointercancel", endDrag);
+
+/* montar juegos y ajustes de cada página, ya con todas las funciones definidas */
+pages.forEach((el, i) => {
+  try { P[i].fix?.(el); P[i].init?.(el); } catch (err) { console.error("Página " + (i + 1), err); }
+});
 
 /* latido de la portada */
 if (G && !RM) G.to(".beat", { scale: 1.12, duration: .6, yoyo: true, repeat: -1, ease: "sine.inOut" });
