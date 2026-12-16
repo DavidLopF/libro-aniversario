@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nuestro libro de aniversario</title>
-<meta name="claude:search" content="Un libro de aniversario que se hojea en el celular, con páginas que giran como papel al deslizar. Mezcla fotos tipo polaroid, un contador de días juntos, un juego de memoria, un quiz de pareja, una tarjeta para rascar y una carta final. Parece un álbum de tapa color vino sobre un fondo rosado.">
+<meta name="claude:search" content="Un libro de aniversario que se hojea en el celular, con páginas que giran como papel al deslizar. Mezcla fotos tipo polaroid, un contador de días juntos, un juego de memoria, una tarjeta para rascar y una carta final. Parece un álbum de tapa color vino sobre un fondo rosado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -73,15 +73,6 @@ h2{font-size:clamp(26px,8vw,34px);color:var(--wine)}
 .win.on{display:flex}
 .win{z-index:5}
 .grid.many{gap:6px}
-/* quiz */
-.qz{display:flex;flex-direction:column;gap:8px;flex:1}
-.qn{color:var(--soft);font-weight:700;font-size:14px}
-.qq{font:400 clamp(21px,6.4vw,26px)/1.15 'DM Serif Display',Georgia,serif;color:var(--pi);margin-bottom:4px!important}
-.op{display:block;width:100%;min-height:50px;border:2px solid var(--pink);background:#fff;border-radius:14px;font:700 17px Nunito,sans-serif;color:var(--pi);text-align:left;padding:10px 14px;cursor:pointer}
-.op.yes{background:var(--acc);border-color:var(--acc);color:#fff}
-.op.no{opacity:.5;text-decoration:line-through}
-.fb{font:700 22px Caveat,cursive;color:var(--wine);min-height:1.3em}
-.score{font:400 72px/1 'DM Serif Display',Georgia,serif;color:var(--acc)}
 /* rasca */
 .sc{position:relative;flex:1;max-height:62%;border-radius:18px;overflow:hidden;background:#fff0f4;border:2px dashed var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:6px}
 .sc .pk{font:700 26px Caveat,cursive;color:var(--soft)}
@@ -129,7 +120,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
    - para / de: nombres
    - inicio: fecha en que empezaron, "AAAA-MM-DD"
    - fotos: 6 fotos. src = "fotos/archivo.jpg" (carpeta fotos/) o data:image/...;base64  (vacío = marcador)
-   - quiz: p = pregunta, o = opciones, c = índice de la correcta (0, 1 o 2)
    - borrador: true muestra el aviso "Borrador" en la portada
    ===================================================================== */
 const LIBRO = {
@@ -160,14 +150,6 @@ const LIBRO = {
     fotos: [ { src: "fotos/m1-mascaras.jpg" }, { src: "fotos/m2-pilates.jpg" }, { src: "fotos/m3-amor-y-amistad.jpg" }, { src: "fotos/m4-viaje.jpg" }, { src: "fotos/m5-espejo.jpg" }, { src: "fotos/m6-gato.jpg" }, { src: "fotos/m7-cama.jpg" } ],
     premio: "¡Las encontraste todas! Igual que me encontraste a mí."
   },
-  quiz: [
-    { p: "¿Cómo nos decimos?", o: ["Poyo y poya", "Osito y osita", "Gordo y gorda"], c: 0 },
-    { p: "¿Cómo se llama mi gata?", o: ["Galleta", "Pinky", "Canela"], c: 0 },
-    { p: "¿Y cómo se llama tu gato?", o: ["Pinky", "Galleta", "Michi"], c: 0 },
-    { p: "¿A qué país viajé para verte?", o: ["México", "Perú", "Chile"], c: 0 },
-    { p: "¿En qué te ayudo yo?", o: ["Con tus postres", "Con tus tareas", "Con tus plantas"], c: 0 }
-  ],
-  quizFinal: "Sea cual sea el puntaje, contigo siempre gano.",
   rasca: { antes: "Vale por", premio: "un viajecito al Parque del Café" },
   carta: "Ya ha pasado mucho tiempo juntos, en el cual hemos crecido y hemos ido cambiando, pero luego de estos 8 años de conocerte sé que no hay una persona que siquiera te iguale. Hoy celebramos nuestro aniversario. Recuerda que siempre estaré ahí para ti, poya, pase lo que pase. Te ama,",
   cierre: "Continuará…"
@@ -268,8 +250,6 @@ const P = [
         <figcaption>Barranquilla</figcaption></figure>`}
       <p class="hand pop rec">${esc(LIBRO.barranquilla)}</p></div>`, fix: mid(68) },
 
-  { html: `<div class="in"><h2 class="pop">¿Cuánto nos conocemos?</h2><div class="qz nodrag pop" id="qz"></div></div>`, init: quiz },
-
   { html: `<div class="in pair">${pol(2, "sq a pop", "-4deg")}${pol(3, "sq b pop", "3deg")}</div>` },
 
   { html: `<div class="in">${pol(4, "sq pop", "-2deg")}<p class="hand pop rec">${esc(LIBRO.postres)}</p></div>`, fix: mid(66) },
@@ -367,37 +347,6 @@ function memoria(el) {
   };
   el.querySelector("#again").onclick = deal;
   deal();
-}
-
-/* quiz */
-function quiz(el) {
-  const box = el.querySelector("#qz"), Q = LIBRO.quiz;
-  let q = 0, ok = 0, busyQ = false;
-  const render = () => {
-    if (q >= Q.length) {
-      box.innerHTML = `<p class="qn">Tu puntaje</p><p class="score">${ok}/${Q.length}</p><p class="hand">${esc(LIBRO.quizFinal)}</p><button class="btn" data-r>Jugar otra vez</button>`;
-      if (ok === Q.length) burst(el.querySelector(".in"), 22);
-    } else {
-      const it = Q[q], order = shuffle(it.o.map((_, j) => j));
-      box.innerHTML = `<p class="qn">Pregunta ${q + 1} de ${Q.length}</p><p class="qq">${esc(it.p)}</p>${order.map(j => `<button class="op" data-j="${j}">${esc(it.o[j])}</button>`).join("")}<p class="fb" aria-live="polite"></p>`;
-    }
-    if (G && !RM) G.from(box.children, { y: 12, autoAlpha: 0, stagger: .06, duration: .35 });
-  };
-  box.onclick = e => {
-    if (e.target.closest("[data-r]")) { q = 0; ok = 0; render(); return; }
-    const b = e.target.closest(".op");
-    if (!b || busyQ) return;
-    busyQ = true;
-    const it = Q[q], right = +b.dataset.j === it.c, fb = box.querySelector(".fb");
-    if (right) { ok++; b.classList.add("yes"); fb.textContent = "¡Sí! Me conoces."; }
-    else {
-      b.classList.add("no"); box.querySelector(`.op[data-j="${it.c}"]`)?.classList.add("yes");
-      fb.textContent = "Casi… era: " + (it.o[it.c] ?? "");
-      if (G && !RM) G.fromTo(b, { x: -6 }, { x: 0, duration: .4, ease: "elastic.out(1,.3)" });
-    }
-    setTimeout(() => { q++; busyQ = false; render(); }, 1400);
-  };
-  render();
 }
 
 /* rasca y gana */
